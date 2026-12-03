@@ -3,17 +3,11 @@ class Solution {
         Stack<Integer>stack=new Stack<>();
         for(int i=0;i<operations.length;i++){
             if(operations[i].equals("+")){
-                int j=0;
-                int count=0;
-                int []arr=new int[2];
-               while(!stack.isEmpty()&&j!=2){
-                arr[j]=stack.pop();
-                j++;
-               }
-               count=arr[0]+arr[1];
-               stack.push(arr[1]);
-               stack.push(arr[0]);
-               stack.push(count);
+                int a=stack.pop();
+                int b=stack.pop();
+               stack.push(b);
+               stack.push(a);
+               stack.push(a+b);
             }
             else if(operations[i].equals("D")){
                 stack.push(2*stack.peek());

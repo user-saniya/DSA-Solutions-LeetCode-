@@ -1,6 +1,6 @@
 class MyQueue {
-  private final Stack<Integer>input;
- private final Stack<Integer>output;
+  private  Stack<Integer>input;
+ private  Stack<Integer>output;
     public MyQueue() {
         input=new Stack<>();
         output=new Stack<>();

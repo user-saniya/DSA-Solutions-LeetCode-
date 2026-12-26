@@ -1,24 +1,27 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        Arrays.sort(nums);
-        HashSet<List<Integer>>result=new HashSet<>();
-        for(int i=0;i<nums.length;i++){
-             int first=i+1;
-             int last=nums.length-1;
-             while(first<last){
-               int sum=nums[i]+nums[first]+nums[last];
-               if(sum==0){
-                result.add(Arrays.asList(nums[i],nums[first],nums[last]));
-                first++;
-               }
-               else if(sum>0){
-                last--;
-               }
-               else{
-                first++;
-               }
-             }
-        }
-        return new ArrayList(result);
+         Set<List<Integer>>result=new HashSet<>();
+         ArrayList<Integer>list=new ArrayList<>();
+         int n=nums.length;
+         Arrays.sort(nums);
+         for(int i=0;i<n-2;i++){
+            int j=i+1;
+            int k=n-1;
+            while(j<k){
+                if(nums[i]+nums[j]+nums[k]==0){
+                    result.add(Arrays.asList(nums[i],nums[j],nums[k]));
+                    j++;
+                    k--;
+
+                }
+                else if(nums[i]+nums[j]+nums[k]>0){
+                    k--;
+                }
+              else{
+                j++;
+              }
+            }
+         }
+        return new ArrayList<>(result);
     }
-    }
+}

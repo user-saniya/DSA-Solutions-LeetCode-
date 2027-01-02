@@ -1,9 +1,18 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        Arrays.sort(nums);
-        int low=0;
-        int high=nums.length-1;
-        int mid=low+high/2;
-        return nums[mid];
+int candidate =nums[0];
+int count=0;
+for(int n:nums){
+    if(count==0){
+        candidate=n;
+    }
+    if(candidate==n){
+        count++;
+    }
+    else{
+        count--;
+    }
+}
+return candidate;
     }
 }
